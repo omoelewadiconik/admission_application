@@ -1,0 +1,571 @@
+:root {
+  --navy: #132A4C;
+  --navy-light: #1E3A64;
+  --gold: #B8933F;
+  --paper: #F7F4EC;
+  --panel: #FFFFFF;
+  --ink: #2A2A28;
+  --ink-soft: #6B6558;
+  --rule: #C7BFA9;
+  --error: #A23E33;
+  --success: #5A7A5E;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons (shared baseline) ---------- */
+
+button {
+  font-family: var(--font-body);
+  max-width: 100%;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- App shell ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Step rail ---------- */
+
+.rail {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rail-crest {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(247, 244, 236, 0.2);
+  margin-bottom: 2.5rem;
+}
+
+.rail-crest-mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rail-crest-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-grow: 1;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0.5rem;
+  color: rgba(247, 244, 236, 0.55);
+  border-left: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.step-index {
+  width: 26px;
+  height: 26px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.step-label {
+  font-size: 0.95rem;
+}
+
+.step.is-active {
+  color: var(--paper);
+  border-left-color: var(--gold);
+  padding-left: 0.7rem;
+}
+
+.step.is-active .step-index {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.step.is-complete {
+  color: rgba(247, 244, 236, 0.85);
+}
+
+.step.is-complete .step-index {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.rail-note {
+  font-size: 0.8rem;
+  color: rgba(247, 244, 236, 0.5);
+  border-top: 1px solid rgba(247, 244, 236, 0.2);
+  padding-top: 1.25rem;
+}
+
+/* ---------- Form panel ---------- */
+
+.panel {
+  padding: 3rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 2rem 1.25rem;
+  }
+}
+
+#admission-form {
+  width: 100%;
+  max-width: 620px;
+}
+
+.step-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.step-header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-hint {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+
+fieldset {
+  border: none;
+  margin-top: 2.25rem;
+}
+
+legend {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--navy);
+  border-bottom: 1px solid var(--rule);
+  width: 100%;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-row .field {
+  margin-bottom: 0;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0.1rem;
+  transition: border-color 0.2s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-bottom-color: var(--gold);
+}
+
+input:invalid:not(:placeholder-shown) {
+  border-bottom-color: var(--error);
+}
+
+/* ---------- Step visibility ---------- */
+
+.form-step {
+  display: none;
+}
+
+.form-step.is-active {
+  display: block;
+}
+
+/* ---------- Subject table (Exam Grades) ---------- */
+
+.subject-table-head {
+  display: grid;
+  grid-template-columns: 1fr 140px 32px;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .subject-table-head {
+    display: none;
+  }
+}
+
+.subject-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.subject-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 32px;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 600px) {
+  .subject-row {
+    grid-template-columns: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .subject-row select:first-of-type {
+    flex: 1 1 100%;
+  }
+
+  .subject-row select:last-of-type {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.subject-row select {
+  border-bottom: none;
+  padding: 0.4rem 0.1rem;
+}
+
+.btn-remove-row {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .btn-remove-row {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+}
+
+.btn-remove-row:hover:not(:disabled) {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.btn-remove-row:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-add-subject {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--navy);
+  background: transparent;
+  border: none;
+  padding: 0.85rem 0.1rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.btn-add-subject:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .btn-add-subject {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem;
+    border: 1px dashed var(--rule);
+    margin-top: 0.75rem;
+  }
+}
+
+/* ---------- Review step ---------- */
+
+.review-group {
+  margin-top: 2.25rem;
+}
+
+.review-group h3 {
+  font-size: 1.05rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.75rem;
+}
+
+.review-group-head h3 {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.btn-edit {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--navy);
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.1rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-edit:hover {
+  color: var(--gold);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.review-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dotted var(--rule);
+}
+
+@media (max-width: 420px) {
+  .review-list > div {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .review-list dd {
+    text-align: left;
+  }
+}
+
+.review-list dt {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.review-list dd {
+  font-weight: 500;
+  text-align: right;
+}
+
+.review-empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.checkbox-field input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--navy);
+}
+
+/* ---------- Confirmation screen ---------- */
+
+.confirmation {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.confirmation h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.confirmation p {
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+/* ---------- Step actions ---------- */
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 480px) {
+  .step-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--paper);
+  background: var(--navy);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--navy-light);
+}
+
+.btn-secondary {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--navy);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--navy);
+}
+
+@media (max-width: 480px) {
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
